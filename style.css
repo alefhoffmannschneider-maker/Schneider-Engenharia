@@ -1194,3 +1194,20 @@ img {
   .header { position: static; }
   .bloco-servico .bloco-imagem { margin: 0 !important; border-radius: 0; }
 }
+@media (max-width: 600px) {
+  .header { padding: 10px 0; }
+  .header .container { padding: 0 12px; }
+  .header-inner { gap: 8px; }
+  .logo { font-size: 1rem; }
+  .logo img { height: 28px !important; }
+  .header .btn { display: none; }
+  .header nav { gap: 4px 14px; }
+  .header nav a { font-size: 0.85rem; }
+  .hero { min-height: 440px; padding: 56px 0; }
+}
+/* colunas definidas inline viram uma só no celular */
+@media (max-width: 768px) {
+  [style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+  [style*="grid-template-columns: 1fr 1fr"] img { width: 100%; height: auto; }
+}
+@media (max-width: 600px) { .numeros strong { font-size: 1.6rem; white-space: nowrap; } }
