@@ -1267,3 +1267,10 @@ img {
 }
 .mini { flex: 1 1 140px; max-width: 200px; }
 .bl-foto img { aspect-ratio: 4 / 3; object-fit: cover; }
+/* cards inteiros clicáveis */
+.risco-card, .desafio-card { position: relative; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+.risco-card:hover, .desafio-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+.risco-arrow::after, .desafio-link::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+.risco-arrow, .desafio-link { position: static; }
+.risco-card:focus-within, .desafio-card:focus-within { outline: 2px solid #38bdf8; outline-offset: 3px; }
+.risco-arrow:hover, .desafio-link:hover { transform: none; }
