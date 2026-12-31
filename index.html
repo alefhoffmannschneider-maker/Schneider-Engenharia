@@ -128,6 +128,83 @@
   </div>
 </section>
 
+  <!-- CUSTO REAL DE NÃO TER ENGENHARIA - VERSÃO INTERATIVA -->
+<section class="riscos" id="custo-real" style="background: #0f172a; color: #fff; padding: 80px 0;">
+  <div class="container">
+    <h2 style="color: #fff; text-align: center;">O custo real de dimensionar “no olho”</h2>
+    <p class="section-sub" style="color: #94a3b8; text-align: center; max-width: 700px; margin: 0 auto 40px;">
+      Muita gente só descobre o preço depois que o problema já aconteceu. 
+      Veja uma estimativa ilustrativa do aço que costuma sobrar quando não tem cálculo.
+    </p>
+
+    <div style="max-width: 480px; margin: 0 auto; background: #1e293b; border-radius: 12px; padding: 32px 28px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+      
+      <!-- Slider de área -->
+      <div style="margin-bottom: 28px;">
+        <label style="display: block; font-size: 0.95rem; color: #94a3b8; margin-bottom: 12px;">
+          Área aproximada do galpão ou mezanino
+        </label>
+        <input type="range" id="areaSlider" min="200" max="3000" step="50" value="800" 
+               style="width: 100%; height: 8px; -webkit-appearance: none; background: #334155; border-radius: 4px; outline: none;">
+        <div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.9rem; color: #64748b;">
+          <span>200 m²</span>
+          <span id="areaValue" style="font-weight: 700; color: #38bdf8; font-size: 1.15rem;">800 m²</span>
+          <span>3.000 m²</span>
+        </div>
+      </div>
+
+      <!-- Resultado -->
+      <div style="background: #0f172a; border-radius: 8px; padding: 24px; text-align: center; margin-bottom: 24px;">
+        <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 8px;">Estimativa de aço a mais (8 a 18%)</p>
+        <div style="font-size: 2.1rem; font-weight: 800; color: #fbbf24; line-height: 1.2;" id="extraSteel">
+          6,4 a 14,4 toneladas
+        </div>
+        <p style="font-size: 0.85rem; color: #64748b; margin-top: 10px;">
+          Em muitos casos esse extra já paga o projeto estrutural completo + ART
+        </p>
+      </div>
+
+      <p style="font-size: 0.8rem; color: #64748b; line-height: 1.5; margin-bottom: 24px; text-align: center;">
+        Valores ilustrativos baseados em casos reais de otimização sob NBR 8800. 
+        O resultado final depende de vão, altura, cargas de vento (NBR 6123) e tipo de estrutura.
+      </p>
+
+      <a id="whatsappSim" href="https://wa.me/5551989950000?text=Olá,%20vi%20a%20estimativa%20de%20aço%20a%20mais%20no%20site%20e%20quero%20avaliar%20meu%20projeto" 
+         class="btn btn-primary" target="_blank" 
+         style="display: block; text-align: center; width: 100%; padding: 14px; font-size: 1rem;">
+        Quero análise técnica real do meu projeto
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const slider = document.getElementById('areaSlider');
+  const areaValue = document.getElementById('areaValue');
+  const extraSteel = document.getElementById('extraSteel');
+  const whatsappSim = document.getElementById('whatsappSim');
+
+  function updateCalculation() {
+    const area = parseInt(slider.value);
+    areaValue.textContent = area.toLocaleString('pt-BR') + ' m²';
+
+    // Estimativa conservadora: 8 a 18% de aço a mais
+    // Considerando uma média de 40 kg/m² de aço estrutural (valor ilustrativo comum em galpões)
+    const steelPerM2 = 40; // kg/m² - ilustrativo
+    const minExtra = (area * steelPerM2 * 0.08 / 1000).toFixed(1);
+    const maxExtra = (area * steelPerM2 * 0.18 / 1000).toFixed(1);
+
+    extraSteel.textContent = minExtra + ' a ' + maxExtra + ' toneladas';
+
+    // Atualiza o link do WhatsApp com a área escolhida
+    const message = `Olá, vi a estimativa no site para um galpão/mezanino de aproximadamente ${area} m² e quero uma análise técnica real do meu projeto.`;
+    whatsappSim.href = `https://wa.me/5551989950000?text=${encodeURIComponent(message)}`;
+  }
+
+  slider.addEventListener('input', updateCalculation);
+  updateCalculation(); // roda na carga
+</script>
+
 <!-- SOLUÇÕES DE ENGENHARIA (BLOCOS INTERCALADOS) -->
 <section class="solucoes-engenharia" id="servicos">
   <div class="container-solucoes">
