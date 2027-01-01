@@ -1313,3 +1313,16 @@ dialog::backdrop { background: rgba(0, 0, 0, .85); }
 .faq details p { margin-top: 10px; }
 @media (max-width: 768px) { .atende-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .atende-grid div { padding: 14px; } }
 @media (max-width: 600px) { .hero h1 br { display: none; } }
+
+/* ===== Responsável técnico no rodapé ===== */
+.footer-crea { margin: 16px 0; padding: 12px 14px; border-left: 3px solid #38bdf8; background: rgba(255,255,255,.04); border-radius: 0 8px 8px 0; }
+.footer-crea strong { display: block; color: #fff; }
+.footer-crea span { display: block; color: #94a3b8; font-size: .9rem; white-space: nowrap; }
+
+/* ===== Capa com imagem inteira ===== */
+.capa-lado { background: #0f172a; color: #fff; padding: 64px 0; }
+.capa-lado .container { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; max-width: 1140px; }
+.capa-lado h1 { color: #fff; font-size: clamp(2rem, 4vw, 3rem); margin: 8px 0 12px; text-align: left; }
+.capa-lado img { width: 100%; height: auto; background: #fff; border-radius: 12px; padding: 8px; }
+.destaque-img { display: block; width: 100%; margin-top: 24px; border-radius: 12px; }
+@media (max-width: 768px) { .capa-lado { padding: 36px 0; } .capa-lado .container { grid-template-columns: 1fr; gap: 20px; } }
