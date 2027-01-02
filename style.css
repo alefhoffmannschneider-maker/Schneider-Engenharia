@@ -1326,3 +1326,9 @@ dialog::backdrop { background: rgba(0, 0, 0, .85); }
 .capa-lado img { width: 100%; height: auto; background: #fff; border-radius: 12px; padding: 8px; }
 .destaque-img { display: block; width: 100%; margin-top: 24px; border-radius: 12px; }
 @media (max-width: 768px) { .capa-lado { padding: 36px 0; } .capa-lado .container { grid-template-columns: 1fr; gap: 20px; } }
+
+/* ===== Trajetória ===== */
+.linha { list-style: none; padding: 0; max-width: 800px; margin: 0; }
+.linha li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 0 14px 18px; border-left: 3px solid #2563eb; }
+.linha b { color: #1d4ed8; }
+@media (max-width: 600px) { .linha li { grid-template-columns: 1fr; gap: 4px; } }
