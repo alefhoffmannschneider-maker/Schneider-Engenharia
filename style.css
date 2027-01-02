@@ -1339,3 +1339,11 @@ dialog::backdrop { background: rgba(0, 0, 0, .85); }
 .serv { scroll-margin-top: 90px; }
 .serv .container:not(:has(.bl-foto)) { max-width: 800px; }
 @media (max-width: 768px) { .atende-grid a { padding: 14px; } }
+
+/* ===== Padrão único das páginas de projeto ===== */
+.capa-lado .container, .sec .container, .ficha-faixa .ficha { max-width: 1040px; margin-left: auto; margin-right: auto; }
+.capa-lado img { max-height: 460px; object-fit: contain; }
+.ficha-faixa { background: #1e293b; padding: 0 20px; }
+.gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.gal button { max-width: none; }
+@media (max-width: 768px) { .gal { grid-template-columns: 1fr 1fr; gap: 10px; } }
